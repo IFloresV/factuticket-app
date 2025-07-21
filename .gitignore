@@ -1,39 +1,59 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
-# dependencies
+# Node modules
 node_modules/
+
+package-lock.json
 
 # Expo
 .expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+.expo-shared/
 
 # macOS
 .DS_Store
-*.pem
 
-# local env files
-.env*.local
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# typescript
-*.tsbuildinfo
+# Editor configs
+.idea/
+.vscode/
+*.swp
 
-app-example
+# Bundles
+*.jsbundle
+*.ios.jsbundle
+*.android.jsbundle
+
+# Build outputs
+dist/
+build/
+web-build/
+
+# Env files
+.env
+.env.*.local
+
+# React Native packager cache
+/metro-cache/
+/tmp/metro-*
+
+# Misc
+*.log
+*.lock
+
+# Test output
+coverage/
+
+# Watchman
+.watchmanconfig
+
+# Android specific
+android/.gradle/
+android/app/build/
+android/.idea/
+
+# iOS specific
+ios/Pods/
+ios/Podfile.lock
+ios/build/
