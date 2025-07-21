@@ -58,6 +58,9 @@ export default function App() {
       setTimeout(() => {
          console.log("Image sent");
       }, 2000);
+
+      Alert.alert("success", "Imagen enviada con éxito.");
+      return;
    };
 
    const clearImage = () => {
