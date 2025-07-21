@@ -57,6 +57,7 @@ export default function App() {
       // Simulate sending image
       setTimeout(() => {
          console.log("Image sent");
+         setSending(false);
       }, 2000);
 
       Alert.alert("success", "Imagen enviada con éxito.");
