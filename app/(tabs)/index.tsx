@@ -1,7 +1,10 @@
-import * as FileSystem from "expo-file-system";
+import Constants from "expo-constants";
+
 import * as ImagePicker from "expo-image-picker";
 import React, { useState } from "react";
 import { ActivityIndicator, Alert, Button, Image, StyleSheet, Text, View } from "react-native";
+
+const API_URL = Constants.expoConfig?.extra?.API_URL;
 
 export default function App() {
    const [image, setImage] = useState<string | null>(null);
@@ -31,24 +34,30 @@ export default function App() {
       setSending(true);
       setResponseMsg("");
 
-      try {
-         const base64 = await FileSystem.readAsStringAsync(image, {
-            encoding: FileSystem.EncodingType.Base64,
-         });
+      // try {
+      //    const base64 = await FileSystem.readAsStringAsync(image, {
+      //       encoding: FileSystem.EncodingType.Base64,
+      //    });
 
-         const res = await fetch("http://192.168.3.31:5678/webhook/ticket-upload", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ image: base64 }),
-         });
+      //    const res = await fetch(`${API_URL}/webhook/ticket-upload`, {
+      //       method: "POST",
+      //       headers: { "Content-Type": "application/json" },
+      //       body: JSON.stringify({ image: base64 }),
+      //    });
 
-         const data = await res.json();
-         setResponseMsg(JSON.stringify(data));
-      } catch (err: any) {
-         Alert.alert("Error", "No se pudo enviar la imagen: " + err.message);
-      } finally {
-         setSending(false);
-      }
+      //    const data = await res.json();
+      //    setResponseMsg(JSON.stringify(data));
+      // } catch (err: any) {
+      //    Alert.alert("Error", "No se pudo enviar la imagen: " + err.message);
+      // } finally {
+      //    setSending(false);
+      // }
+
+      console.log(API_URL);
+      // Simulate sending image
+      setTimeout(() => {
+         console.log("Image sent");
+      }, 2000);
    };
 
    const clearImage = () => {
